@@ -1,6 +1,6 @@
 {
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
-  "name": "move_on_aptos",
+  "name": "move_aptos",
   "word": "identifier",
   "rules": {
     "source_file": {
@@ -5853,7 +5853,7 @@
       ]
     },
     "dot_expression": {
-      "type": "PREC_LEFT",
+      "type": "PREC_RIGHT",
       "value": 15,
       "content": {
         "type": "SEQ",

@@ -568,4 +568,3 @@ module 0x1::test {
               body: (spec_body
                 (spec_invariant
                   (bool_literal))))))))))
-

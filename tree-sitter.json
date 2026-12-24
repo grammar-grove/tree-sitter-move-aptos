@@ -2,20 +2,17 @@
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
-      "name": "move_on_aptos",
-      "camelcase": "MoveOnAptos",
-      "title": "Move on Aptos",
-      "scope": "source.move_on_aptos",
-      "file-types": [
-        "move"
-      ],
-      "injection-regex": "^move_on_aptos$",
-      "class-name": "TreeSitterMoveOnAptos"
+      "name": "move_aptos",
+      "camelcase": "MoveAptos",
+      "scope": "source.move_aptos",
+      "path": ".",
+      "file-types": ["move"],
+      "injection-regex": "^move_aptos$"
     }
   ],
   "metadata": {
-    "version": "0.1.0",
-    "license": "MIT",
+    "version": "1.0.1",
+    "license": "Apache-2.0 AND MIT",
     "description": "Move on Aptos grammar for tree-sitter",
     "authors": [
       {
@@ -23,16 +20,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/aptos-labs/tree-sitter-move-on-aptos"
+      "repository": "https://github.com/grammar-grove/tree-sitter-move-aptos"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true,
-    "zig": false
   }
 }

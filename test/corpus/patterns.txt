@@ -356,3 +356,68 @@ module 0x1::test {
                   (identifier))))
             (match_arm
               body: (num_literal))))))))
+
+==================
+Method call as a match arm body
+==================
+
+module 0x1::m {
+    fun f() {
+        match (s) {
+            B => slot.borrow(),
+            C { x } => x.get(1)
+        }
+    }
+}
+
+---
+
+(source_file
+  (module_declaration
+    (module_identity
+      (numerical_address)
+      (identifier))
+    (module_body
+      (function_declaration
+        (identifier)
+        (function_parameters)
+        (block
+          (match_expression
+            (name_expression
+              (name_access_chain
+                (identifier)))
+            (match_arm
+              (name_expression
+                (name_access_chain
+                  (identifier)))
+              (dot_expression
+                (name_expression
+                  (name_access_chain
+                    (identifier)))
+                (identifier)
+                (arg_list)))
+            (match_arm
+              (struct_pattern
+                (name_access_chain
+                  (identifier))
+                (field_pattern
+                  (identifier)))
+              (dot_expression
+                (name_expression
+                  (name_access_chain
+                    (identifier)))
+                (identifier)
+                (arg_list
+                  (num_literal))))))))))
+
+==================
+Unterminated block comment
+:error
+==================
+
+module 0x1::m {}
+/* a /* b
+
+---
+
+

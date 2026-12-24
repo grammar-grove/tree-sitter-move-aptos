@@ -1,57 +1,14 @@
-# Adapted from https://github.com/tree-sitter/tree-sitter-java/blob/master/.gitignore
-
-# Rust artifacts
-Cargo.lock
-target/
-
-# Node artifacts
-build/
-prebuilds/
 node_modules/
-*.tgz
-
-# Swift artifacts
-.build/
-
-# Go artifacts
-_obj/
-
-# Python artifacts
-.venv/
-dist/
-*.egg-info
-*.whl
+build/
+tmp/
 __pycache__/
-
-# C artifacts
-CMakeLists.txt
-*.a
 *.so
-*.so.*
 *.dylib
 *.dll
-*.pc
-
-# Example dirs
-/examples/*/
-
-# Grammar volatiles
-*.wasm
-*.obj
 *.o
-
-# VS Code settings
-.vscode/
-
-# Tree sitter parsing output
+*.obj
+*.wasm
+*.log
 log.html
-
-# testing repos
-test/repos/
-
-# IntelliJ IDEA settings
-.idea/
-
-# Vim Settings
-*.swp
-*.swo
+.DS_Store
+/poly.local.toml
