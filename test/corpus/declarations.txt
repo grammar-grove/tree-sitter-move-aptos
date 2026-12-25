@@ -1028,3 +1028,39 @@ module 0x1::test {
             (name_expression
               (name_access_chain
                 (identifier)))))))))
+
+====================================
+Address block with a decimal address
+====================================
+
+address 123 {
+module M {}
+}
+
+module 123::N {
+    fun f() { 123::M::g(); }
+}
+
+---
+
+(source_file
+  (address_block
+    (num_literal)
+    (module_declaration
+      (identifier)
+      (module_body)))
+  (module_declaration
+    (module_identity
+      (num_literal)
+      (identifier))
+    (module_body
+      (function_declaration
+        (identifier)
+        (function_parameters)
+        (block
+          (call_expression
+            (name_access_chain
+              (num_literal)
+              (identifier)
+              (identifier))
+            (arg_list)))))))

@@ -236,3 +236,30 @@ module 0x1::test {
                     (apply_type
                       (name_access_chain
                         (identifier)))))))))))))
+
+==========================
+Empty type parameter lists
+==========================
+
+module a::b {
+    struct S<> {}
+    fun f<>() {}
+}
+
+---
+
+(source_file
+  (module_declaration
+    (module_identity
+      (identifier)
+      (identifier))
+    (module_body
+      (struct_declaration
+        (identifier)
+        (type_parameters)
+        (struct_fields))
+      (function_declaration
+        (identifier)
+        (type_parameters)
+        (function_parameters)
+        (block)))))

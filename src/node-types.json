@@ -463,6 +463,10 @@
             "named": true
           },
           {
+            "type": "num_literal",
+            "named": true
+          },
+          {
             "type": "numerical_address",
             "named": true
           }
@@ -2295,6 +2299,10 @@
       "required": true,
       "types": [
         {
+          "type": "abort_expression",
+          "named": true
+        },
+        {
           "type": "address_literal",
           "named": true
         },
@@ -2363,6 +2371,10 @@
           "named": true
         },
         {
+          "type": "if_expression",
+          "named": true
+        },
+        {
           "type": "index_expression",
           "named": true
         },
@@ -2372,6 +2384,10 @@
         },
         {
           "type": "is_expression",
+          "named": true
+        },
+        {
+          "type": "loop_expression",
           "named": true
         },
         {
@@ -2408,6 +2424,10 @@
         },
         {
           "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "return_expression",
           "named": true
         },
         {
@@ -5507,6 +5527,10 @@
             "named": true
           },
           {
+            "type": "index_expression",
+            "named": true
+          },
+          {
             "type": "indirect_call_expression",
             "named": true
           },
@@ -7252,6 +7276,10 @@
             "named": true
           },
           {
+            "type": "num_literal",
+            "named": true
+          },
+          {
             "type": "numerical_address",
             "named": true
           }
@@ -7418,6 +7446,10 @@
       "types": [
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "num_literal",
           "named": true
         },
         {
@@ -14407,7 +14439,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "type_parameter",

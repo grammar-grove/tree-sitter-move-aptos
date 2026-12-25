@@ -180,3 +180,45 @@ module 0x1::test {
                   rhs: (name_expression
                     (name_access_chain
                       (identifier))))))))))))
+
+==============================
+Borrow of a control expression
+==============================
+
+module a::b {
+    fun f() {
+        g(&if (c) 0 else 1);
+        g(&loop {});
+    }
+}
+
+---
+
+(source_file
+  (module_declaration
+    (module_identity
+      (identifier)
+      (identifier))
+    (module_body
+      (function_declaration
+        (identifier)
+        (function_parameters)
+        (block
+          (call_expression
+            (name_access_chain
+              (identifier))
+            (arg_list
+              (borrow_expression
+                (if_expression
+                  (name_expression
+                    (name_access_chain
+                      (identifier)))
+                  (num_literal)
+                  (num_literal)))))
+          (call_expression
+            (name_access_chain
+              (identifier))
+            (arg_list
+              (borrow_expression
+                (loop_expression
+                  (block))))))))))

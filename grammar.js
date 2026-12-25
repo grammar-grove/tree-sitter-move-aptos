@@ -116,7 +116,7 @@ module.exports = grammar({
       seq(
         optional($.attributes),
         "address",
-        field("address", $._leading_name_access),
+        field("address", choice($._leading_name_access, $.num_literal)),
         "{",
         repeat($.module_declaration),
         "}",
@@ -134,7 +134,8 @@ module.exports = grammar({
         field("body", $.module_body),
       ),
 
-    module_identity: ($) => seq(field("address", $._leading_name_access), "::", field("module", $.identifier)),
+    module_identity: ($) =>
+      seq(field("address", choice($._leading_name_access, $.num_literal)), "::", field("module", $.identifier)),
 
     module_body: ($) => seq("{", repeat($._module_member), "}"),
 
@@ -379,14 +380,14 @@ module.exports = grammar({
         $._literal_value,
         $.name_access_chain,
         // Bare address module paths: 0000...0001::module (no 0x prefix)
-        seq($.num_literal, "::", $.identifier),
+        prec(1, seq($.num_literal, "::", $.identifier)),
       ),
 
     // ═══════════════════════════════════════════════════════════════════════════
     // Type parameters (generics)
     // ═══════════════════════════════════════════════════════════════════════════
 
-    type_parameters: ($) => seq("<", commaSep1($.type_parameter), ">"),
+    type_parameters: ($) => seq("<", commaSep($.type_parameter), ">"),
 
     type_parameter: ($) =>
       seq(
@@ -491,7 +492,14 @@ module.exports = grammar({
 
     numerical_address: (_) => /0x[a-fA-F0-9]+/,
 
-    name_access_chain: ($) => prec.left(seq($._leading_name_access, repeat(seq("::", $.identifier)))),
+    name_access_chain: ($) =>
+      prec.left(
+        choice(
+          seq($._leading_name_access, repeat(seq("::", $.identifier))),
+          // A decimal address, as in `123::m::f()`.
+          seq($.num_literal, repeat1(seq("::", $.identifier))),
+        ),
+      ),
 
     // module_name is just an identifier - use $.identifier directly where needed
 
@@ -761,7 +769,14 @@ module.exports = grammar({
 
     negate_expression: ($) => prec(PREC.UNARY, seq("-", $._unary_expression)),
 
-    borrow_expression: ($) => prec(PREC.UNARY, seq(choice("&", "&mut"), $._unary_expression)),
+    borrow_expression: ($) =>
+      prec(
+        PREC.UNARY,
+        seq(
+          choice("&", "&mut"),
+          choice($._unary_expression, $.if_expression, $.loop_expression, $.return_expression, $.abort_expression),
+        ),
+      ),
 
     dereference_expression: ($) => prec(PREC.UNARY, seq("*", $._unary_expression)),
 
@@ -888,14 +903,25 @@ module.exports = grammar({
     // Consumes a dot_expression as its object, then extends with type_arguments + arg_list.
     // prec.dynamic(2) makes this win over the binary `<` interpretation when both parses succeed.
     method_call_with_type_args: ($) =>
-      prec.dynamic(2, seq($.dot_expression, field("type_arguments", $.type_arguments), field("arguments", $.arg_list))),
+      prec.dynamic(
+        2,
+        seq(
+          $.dot_expression,
+          optional("::"),
+          field("type_arguments", $.type_arguments),
+          field("arguments", $.arg_list),
+        ),
+      ),
 
     // Indirect call: (expr)(args), f(a)(b), (self.f)(num)
     indirect_call_expression: ($) =>
       prec.left(
         PREC.CALL,
         seq(
-          field("function", choice($.parenthesized_expression, $.call_expression, $.indirect_call_expression)),
+          field(
+            "function",
+            choice($.parenthesized_expression, $.call_expression, $.indirect_call_expression, $.index_expression),
+          ),
           field("arguments", $.arg_list),
         ),
       ),
@@ -1037,7 +1063,13 @@ module.exports = grammar({
 
     _bind_list: ($) => choice($._bind, seq("(", commaSep($._bind), ")")),
 
-    _bind: ($) => choice($.bind_var, $.bind_unpack, $.bind_positional_unpack),
+    // A qualified name alone is a variant without fields, as in `let E::A = x;`.
+    _bind: ($) =>
+      choice($.bind_var, $.bind_unpack, $.bind_positional_unpack, alias($._bind_unit_variant, $.bind_unpack)),
+
+    _bind_unit_variant: ($) => alias($._qualified_name, $.name_access_chain),
+
+    _qualified_name: ($) => seq($._leading_name_access, repeat1(seq("::", $.identifier))),
 
     bind_var: ($) =>
       choice(

@@ -421,3 +421,50 @@ module 0x1::m {}
 ---
 
 
+
+=============================
+Let binding of a unit variant
+=============================
+
+module a::b {
+    fun f(e: E) {
+        let E::A = e;
+        let a::b::E::B = e;
+    }
+}
+
+---
+
+(source_file
+  (module_declaration
+    (module_identity
+      (identifier)
+      (identifier))
+    (module_body
+      (function_declaration
+        (identifier)
+        (function_parameters
+          (function_parameter
+            (identifier)
+            (apply_type
+              (name_access_chain
+                (identifier)))))
+        (block
+          (let_expression
+            (bind_unpack
+              (name_access_chain
+                (identifier)
+                (identifier)))
+            (name_expression
+              (name_access_chain
+                (identifier))))
+          (let_expression
+            (bind_unpack
+              (name_access_chain
+                (identifier)
+                (identifier)
+                (identifier)
+                (identifier)))
+            (name_expression
+              (name_access_chain
+                (identifier)))))))))

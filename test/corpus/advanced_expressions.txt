@@ -484,3 +484,51 @@ module 0x1::test {
                   (name_expression
                     (name_access_chain
                       (identifier))))))))))))
+
+============================================
+Turbofish method call and calling an element
+============================================
+
+module a::b {
+    fun f() {
+        s.g::<u64, u8>(x);
+        v[0](1)(2);
+    }
+}
+
+---
+
+(source_file
+  (module_declaration
+    (module_identity
+      (identifier)
+      (identifier))
+    (module_body
+      (function_declaration
+        (identifier)
+        (function_parameters)
+        (block
+          (method_call_with_type_args
+            (dot_expression
+              (name_expression
+                (name_access_chain
+                  (identifier)))
+              (identifier))
+            (type_arguments
+              (primitive_type)
+              (primitive_type))
+            (arg_list
+              (name_expression
+                (name_access_chain
+                  (identifier)))))
+          (indirect_call_expression
+            (indirect_call_expression
+              (index_expression
+                (name_expression
+                  (name_access_chain
+                    (identifier)))
+                (num_literal))
+              (arg_list
+                (num_literal)))
+            (arg_list
+              (num_literal))))))))
