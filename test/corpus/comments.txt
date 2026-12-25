@@ -66,3 +66,37 @@ module 0x1::test {
         name: (identifier)
         parameters: (function_parameters)
         body: (block)))))
+
+==================
+Empty and star-only block comments
+==================
+
+module 0x1::a {}
+/**/
+module 0x1::b {}
+/***/
+/**//* /**/ */
+module 0x1::c {}
+
+---
+
+(source_file
+  (module_declaration
+    (module_identity
+      (numerical_address)
+      (identifier))
+    (module_body))
+  (block_comment)
+  (module_declaration
+    (module_identity
+      (numerical_address)
+      (identifier))
+    (module_body))
+  (block_comment)
+  (block_comment)
+  (block_comment)
+  (module_declaration
+    (module_identity
+      (numerical_address)
+      (identifier))
+    (module_body)))

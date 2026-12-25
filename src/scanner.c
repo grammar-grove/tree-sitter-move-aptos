@@ -48,26 +48,12 @@ inline static bool is_eol(TSLexer *lexer) {
 }
 
 
-inline static bool scan_block_doc_comment_marker(TSLexer *lexer) {
-  if (lexer->lookahead != '*') return false;
-  // '*' but not '**', '*/'
-  advance(lexer);
-  // This means finishing matching `block_comment_marker`.
-  // This allows matching tokens that require multiple characters of lookahead.
-  lexer->mark_end(lexer);
-  if (lexer->lookahead == '/' || lexer->lookahead == '*')
-    return false;
-  lexer->result_symbol = BLOCK_DOC_COMMENT_MARKER;
-  return true;
-}
-
-
 inline static bool scan_block_comment_content(TSLexer *lexer) {
   // At this stage, we have already entered a comment block: matched `/*`.
   size_t comment_depth = 1;
 
   // munch the rest.
-  while (lexer->lookahead && comment_depth > 0) {
+  while (!lexer->eof(lexer) && comment_depth > 0) {
     switch (lexer->lookahead) {
     case '*':
       // don't match the outmost '*/' (comment_depth = 1): it will be recognised by tree-sitter.
@@ -145,12 +131,19 @@ bool tree_sitter_move_aptos_external_scanner_scan(
     return scan_line_doc_content(lexer);
   }
 
-  bool ret = false;
-  if (valid_symbols[BLOCK_DOC_COMMENT_MARKER])
-    ret = scan_block_doc_comment_marker(lexer);
-  if (!ret && valid_symbols[BLOCK_COMMENT_CONTENT])
-    ret = scan_block_comment_content(lexer);
-  log("ret: %s\n", ret ? "true" : "false");
-  return ret;
+  // A doc marker is a `*` not followed by `*` or `/`.
+  if (valid_symbols[BLOCK_DOC_COMMENT_MARKER] && lexer->lookahead == '*') {
+    advance(lexer);
+    lexer->mark_end(lexer);
+    // `/**/`: the `*` just consumed closes the comment, which the internal lexer reads. ~keep
+    if (lexer->lookahead == '/')
+      return false;
+    if (lexer->lookahead != '*') {
+      lexer->result_symbol = BLOCK_DOC_COMMENT_MARKER;
+      return true;
+    }
+  }
+
+  return valid_symbols[BLOCK_COMMENT_CONTENT] && scan_block_comment_content(lexer);
 }
 
