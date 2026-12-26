@@ -21,8 +21,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 - A very long chain of unclosed generics (`a<a<a<...`) takes quadratic time: whether `<` opens type arguments or
   compares is known only at the matching `>`, so both readings stay open.
-- `return | x` and `return ^ x`, and a `for` with a non-block body whose trailing `spec` block is not followed by `;`,
-  leave `ERROR` nodes. They occur only in compiler tests.
+- `return | x`, and a `for` with a non-block body whose trailing `spec` block is followed by neither `;` nor the
+  closing `}`, leave `ERROR` or `MISSING` nodes. They occur only in compiler tests.
 
 ## Develop
 
